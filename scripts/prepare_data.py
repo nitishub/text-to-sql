@@ -15,7 +15,7 @@ QUESTIONS = DATA / "mini_dev_sqlite.jsonl"
 ARCHIVE = DATA / "minidev.zip"
 DB_PREFIX = "minidev/MINIDEV/dev_databases/"
 
-
+# downloads data from urls if it does not already exist. Saves them with temporary ".part" extension first, then renames to final path
 def download(url, path):
     if path.exists():
         return
@@ -24,7 +24,7 @@ def download(url, path):
     urllib.request.urlretrieve(url, partial)
     partial.rename(path)
 
-
+# Counts and prints the queries that fail to return any rows or raise an error
 def check_queries():
     rows = [json.loads(line) for line in QUESTIONS.read_text().splitlines()]
     failed = 0
@@ -43,7 +43,7 @@ def check_queries():
     print(f"{len(rows)} queries, {failed} failed")
     return failed
 
-
+#Download database and questions, run each question's SQL against the corresponding database
 def main():
     DATA.mkdir(exist_ok=True)
     download(QUESTIONS_URL, QUESTIONS)
